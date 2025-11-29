@@ -1,0 +1,42 @@
+Installation Steps for Raspberry Pi 5
+1. Transfer files to Raspberry Pi
+bash# On your PC, use SCP or a USB drive to transfer:
+# - camera_quiz_raspberry_pi.py
+# - requirements.txt
+# - .env (with your API key)
+2. Update system packages
+bashsudo apt update
+sudo apt upgrade -y
+3. Install system dependencies
+bash# Install Python and pip
+sudo apt install python3 python3-pip python3-venv -y
+
+# Install audio dependencies
+sudo apt install portaudio19-dev python3-pyaudio espeak -y
+
+# Install camera dependencies (should already be installed on Pi OS)
+sudo apt install python3-picamera2 -y
+
+# Install OpenCV dependencies
+sudo apt install python3-opencv -y
+4. Create virtual environment (recommended)
+bashcd /path/to/your/project
+python3 -m venv venv
+source venv/bin/activate
+5. Install Python packages
+bashpip install --upgrade pip
+pip install -r requirements.txt
+6. Configure camera (if not already done)
+bash# Enable camera interface
+sudo raspi-config
+# Navigate to: Interface Options -> Camera -> Enable
+# Reboot if needed
+sudo reboot
+7. Test microphone
+bash# Record test audio
+arecord -d 3 test.wav
+
+# Play it back
+aplay test.wav
+8. Run the program
+bashpython camera_quiz_raspberry_pi.py
