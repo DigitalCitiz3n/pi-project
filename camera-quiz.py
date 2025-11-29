@@ -33,7 +33,7 @@ MODEL_NAME = "gpt-4o-mini"   # Replace with your vision-capable model
 CAPTURE_DELAY = 0.5
 CAMERA_INDEX = 0
 
-API_KEY_ENVVAR = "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"
+API_KEY_ENVVAR = os.getenv("OPENAI_API_KEY")
 # ---------------- OpenAI client setup ----------------
 openai_api_key = API_KEY_ENVVAR
 client = OpenAI(api_key=API_KEY_ENVVAR)

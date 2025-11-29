@@ -41,7 +41,7 @@ except Exception:
 
 # ---------------- Configuration ----------------
 MODEL_NAME = "gpt-4o-mini-vision"   # Replace with your vision-capable model name
-API_KEY_ENVVAR = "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"
+API_KEY_ENVVAR = os.getenv("OPENAI_API_KEY")
 
 # How long to wait after trigger before capturing (seconds)
 CAPTURE_DELAY = 0.5
